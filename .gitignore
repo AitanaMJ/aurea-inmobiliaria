@@ -1,0 +1,49 @@
+# Dependencias
+node_modules/
+
+# Build
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Variables de entorno (se versiona solo .env.example)
+.env
+.env.*
+!.env.example
+
+# Pruebas
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+
+# Capturas de revisión visual (scripts/shoot.mjs)
+.taste-skill/
+
+# Netlify local
+.netlify/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Temporales y sistema
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.cache/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.idea/
+.vscode/*
+!.vscode/extensions.json

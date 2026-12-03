@@ -1,0 +1,250 @@
+@import 'tailwindcss';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource-variable/manrope';
+
+/*
+ * ÁUREA — sistema de diseño
+ * Una sola idea gobierna la composición: la proporción áurea (1 : 1,618).
+ * Divisiones 38,2 / 61,8 y fotografías recortadas al rectángulo áureo.
+ */
+@theme {
+  --color-forest: #202820;
+  --color-olive: #78816b;
+  --color-ivory: #f5f2eb;
+  --color-sand: #c2b39b;
+  --color-ink: #181818;
+  /* Tonos derivados de la paleta para separar superficies sin líneas ni sombras */
+  --color-ivory-deep: #ece7dc;
+  --color-sand-soft: #dcd2c2;
+  --color-olive-ink: #545b4a; /* oliva oscurecido: 6,4:1 sobre marfil, apto para texto */
+  --color-forest-soft: #2c362c;
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+
+  /* Cinco tamaños de texto, ni uno más */
+  --text-display: clamp(2.75rem, 4.2vw + 0.6rem, 6rem);
+  --text-display--line-height: 0.98;
+  --text-title: clamp(2.125rem, 3.4vw + 0.5rem, 3.75rem);
+  --text-title--line-height: 1.02;
+  --text-lead: clamp(1.25rem, 0.6vw + 1rem, 1.5rem);
+  --text-lead--line-height: 1.45;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --aspect-golden: 1.618 / 1;
+  --aspect-golden-portrait: 1 / 1.618;
+}
+
+:root {
+  --gutter: clamp(1rem, 2.5vw, 2rem);
+  --header-h: 4.5rem;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scrollbar-color: var(--color-olive) var(--color-ivory-deep);
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-forest);
+    color: var(--color-ivory);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  a {
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-sand);
+  }
+  input,
+  select,
+  textarea {
+    caret-color: var(--color-forest);
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b6b62;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .frame {
+    padding-inline: var(--gutter);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  /* Recorte áureo */
+  .golden {
+    aspect-ratio: var(--aspect-golden);
+  }
+  .golden-portrait {
+    aspect-ratio: var(--aspect-golden-portrait);
+  }
+  /* Enlace de texto con subrayado que se dibuja */
+  .text-link {
+    position: relative;
+    text-decoration: none;
+    padding-bottom: 3px;
+  }
+  .text-link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px; /* taste-skill-ignore: subrayado de enlace, no divisor */
+    background: currentColor;
+    transform-origin: left;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .text-link:hover::after {
+      animation: underline-redraw 0.45s var(--ease-in-out-quart);
+    }
+  }
+  @keyframes underline-redraw {
+    0% {
+      transform: scaleX(1);
+      transform-origin: right;
+    }
+    45% {
+      transform: scaleX(0);
+      transform-origin: right;
+    }
+    46% {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    100% {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+  /* Campos de formulario: los formularios conservan sus propias líneas */
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 45%, transparent); /* taste-skill-ignore: campo de formulario */
+    border-radius: 0;
+    padding: 0.625rem 0;
+    font: inherit;
+    color: inherit;
+    transition: border-color 0.2s ease;
+    appearance: none;
+  }
+  .field:hover {
+    border-bottom-color: var(--color-ink);
+  }
+  .field:focus {
+    outline: none;
+    border-bottom: 2px solid var(--color-forest);
+    padding-bottom: calc(0.625rem - 1px);
+  }
+  .field[aria-invalid='true'] {
+    border-bottom: 2px solid #8a2c1d;
+    padding-bottom: calc(0.625rem - 1px);
+  }
+  select.field {
+    padding-right: 1.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%23181818' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.25rem center;
+    cursor: pointer;
+  }
+  .on-dark .field {
+    border-bottom-color: color-mix(in srgb, var(--color-ivory) 55%, transparent);
+  }
+  .on-dark select.field {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%23F5F2EB' stroke-width='1.4'/%3E%3C/svg%3E");
+  }
+  .on-dark select.field option {
+    color: var(--color-ink);
+  }
+}
+
+/* Estados iniciales de animación: sólo si hay JS y movimiento permitido.
+   Si el script falla, la clase nunca se agrega y todo queda visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  .motion-ready [data-reveal-mask] {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* Movimiento reducido: menos y más suave, no cero. Se quitan los desplazamientos
+   y escalas; se conservan los cambios de color y opacidad que explican el estado. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: color, background-color, border-color, opacity, text-decoration-color, fill !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes count-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
